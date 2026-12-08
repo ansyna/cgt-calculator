@@ -26,6 +26,19 @@ how it relates to Finance Toolkit (`ansyna/stock-screener-app`). `README.md` has
   and docs use invented names, amounts, dates, descriptions and providers. This holds even when a test copies the
   layout of a screenshot, statement or export the user shared: copy its shape (columns, formats, quirks), never its
   values. When unsure whether a value is real, make up a new one.
+- **Check a change after making it, as the owner will see it, before committing it.** Passing tests only show what
+  they look for. For every change:
+  - Work out by hand, for one case, each figure the change can move (a cost, a gain, a rate, a tax, a payment due)
+    and test those exact figures: never an expected figure copied from what the code gave.
+  - A figure that rests on an outside service (the ECB's rates, market prices) is also tested with the service
+    failing, slow, or not yet having today's figure (the ECB's is out at about 16:00 in Frankfurt): the page shows the
+    right figure from what's kept, or says it can't work it out; never a wrong one. A test seeds more than the easy
+    case (today's rate already kept). A change that asks a service for more (a rate per trade's day, say) asks in one
+    request where it can, and says how many it makes.
+  - Read the whole diff for what it touches beyond the request, and check every page that shares that code.
+  - Look at each page that shows a touched figure, desktop and phone, against the mock API, before and after the
+    change: a figure, switch, column or filter that changed or went missing without being asked for is a bug.
+  - When it's pushed, tell the owner which figures and pages it moved, to glance at on the live site.
 
 ## Checking a change
 
